@@ -70,27 +70,18 @@ function AuthPageContent() {
     setErrors({});
   };
 
- const handleSubmit = async (formData) => {
-  // Validate role selection before proceeding with authentication
-  if (!selectedRole) {
-    setErrors({
-      role: "Please select your role before proceeding with authentication",
-      submit: "Role selection is required. Please go back and select a role."
-    });
-    return;
-  }
+  const handleSubmit = async (formData) => {
+    // <-- Accept formData directly here
+    const { email, password, fullName, instituteName, inviteCode } = formData; // Extract fields for the API call
+    const { isValid, errors: validationErrors } = validateForm(
+      formData,
+      isLogin
+    );
 
-  const { email, password, fullName, instituteName, inviteCode } = formData;
-
-  const { isValid, errors: validationErrors } = validateForm(
-    formData,
-    isLogin
-  );
-
-  if (!isValid) {
-    setErrors(validationErrors);
-    return;
-  }
+    if (!isValid) {
+      setErrors(validationErrors);
+      return;
+    }
 
     setIsLoading(true);
     setErrors({});
